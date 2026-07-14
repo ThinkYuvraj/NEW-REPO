@@ -119,6 +119,9 @@ BACKEND
 
 FOLDER STRUCTURE
 
+# Project Structure
+
+```text
 .
 ├── README.md
 ├── team-task-manager-backend
@@ -140,7 +143,7 @@ FOLDER STRUCTURE
     │   └── frontend-api.ts
     ├── package.json
     └── vite.config.ts
-
+```
 --------------------------------------------------
 
 ENVIRONMENT CONFIGURATION
