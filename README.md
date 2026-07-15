@@ -321,12 +321,6 @@ SECURITY NOTES
 
 --------------------------------------------------
 
-HEALTH CHECK
-
-GET https://compassionate-dream-production-18ff.up.railway.app/health
-
---------------------------------------------------
-
 REPOSITORY STATUS
 
 This README is intended for local project documentation, deployment setup, and repository presentation.
