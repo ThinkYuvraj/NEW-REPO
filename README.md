@@ -1,56 +1,48 @@
-Team Task Manager
+# Team Task Manager
 
-Team Task Manager is a full-stack web application developed to help teams organize projects, assign tasks, monitor progress, and manage collaboration efficiently through a centralized workspace. The application includes secure user authentication, project membership management, task assignment, task status tracking, dashboard analytics, and role-based access control.
-
---------------------------------------------------
-
-LIVE DEPLOYMENT
-
-Frontend Application
-
-
-Backend API
-
-
-Railway Project Dashboard
-
+Team Task Manager is a full-stack web application developed to help teams organize projects, assign tasks, monitor progress, and manage collaboration efficiently through a centralized workspace.
 
 --------------------------------------------------
 
-PROJECT OVERVIEW
+## LIVE DEPLOYMENT
+
+**Frontend Application:** https://team-task-manager-526z.onrender.com
+
+**Backend API:** https://team-task-manager-526z.onrender.com
+
+--------------------------------------------------
+
+## PROJECT OVERVIEW
 
 The system consists of two independent applications:
 
-1. team-task-manager-frontend
+### 1. **team-task-manager-frontend**
 Built using React, TypeScript, and Vite for the client-side application.
 
-2. team-task-manager-backend
+### 2. **team-task-manager-backend**
 Built using Express.js, TypeScript, MongoDB, and Mongoose for the REST API backend.
 
-The frontend communicates with the backend through HTTP API requests. During local development, the frontend runs on http://127.0.0.1:5173 while the backend runs on http://localhost:5000.
+The frontend communicates with the backend through HTTP API requests. During local development, the frontend runs on `http://127.0.0.1:5173` while the backend runs on `http://localhost:5000`.
 
 --------------------------------------------------
 
-CORE FEATURES
+## CORE FEATURES
 
-USER AUTHENTICATION
-
+### USER AUTHENTICATION
 - User registration with name, email, and password
 - Secure login using JWT authentication
 - Protected API routes
 - Persistent login using browser local storage
-- Authenticated user session refresh using /api/auth/me
+- Authenticated user session refresh using `/api/auth/me`
 - Logout functionality
 
-ROLE MANAGEMENT
-
+### ROLE MANAGEMENT
 - Support for admin and member roles
 - Automatic assignment of the first registered user as administrator
 - Global administrator access across projects and tasks
 - Project-level role management
 
-PROJECT MANAGEMENT
-
+### PROJECT MANAGEMENT
 - Create and manage projects
 - Update project details
 - Delete projects when authorized
@@ -58,32 +50,22 @@ PROJECT MANAGEMENT
 - Assign project roles
 - Restrict removal of project creators
 
-TASK MANAGEMENT
-
+### TASK MANAGEMENT
 - Create tasks under projects
 - Assign tasks to project members
-- Manage task priority levels:
-  - Low
-  - Medium
-  - High
-  - Urgent
-- Update task status:
-  - Pending
-  - In Progress
-  - Completed
+- Manage task priority levels: Low, Medium, High, Urgent
+- Update task status: Pending, In Progress, Completed
 - Edit and delete tasks based on permissions
 - Search and filter tasks
 
-DASHBOARD
-
+### DASHBOARD
 - Display project statistics
 - Show completed, pending, and in-progress tasks
 - Display recent activity logs
 - Track project progress
 - Support project-specific task views
 
-USER INTERFACE
-
+### USER INTERFACE
 - Responsive design
 - Protected dashboard routes
 - Light and dark mode support
@@ -91,236 +73,357 @@ USER INTERFACE
 
 --------------------------------------------------
 
-TECHNOLOGY STACK
+## TECHNOLOGY STACK
 
-FRONTEND
+### FRONTEND
+- React v19.2.6
+- TypeScript v6.0.2
+- Vite v8.0.13
+- React Router v7.15.1
+- TanStack React Query v5.100.11
+- Axios v1.16.1
 
-- React
-- TypeScript
-- Vite
-- React Router
-- TanStack React Query
-- Axios
-
-BACKEND
-
-- Node.js
-- Express.js
-- TypeScript
+### BACKEND
+- Node.js v24.14.1+
+- Express.js v5.2.1
+- TypeScript v5.5.4
 - MongoDB
-- Mongoose
-- JSON Web Tokens (JWT)
-- bcryptjs
-- Zod
-- dotenv
-- CORS
+- Mongoose v9.6.2
+- JSON Web Tokens (JWT) v9.0.3
+- bcryptjs v3.0.3
+- Zod v4.4.3
+- dotenv v17.4.2
+- CORS v2.8.6
 
 --------------------------------------------------
 
-FOLDER STRUCTURE
+## FOLDER STRUCTURE
 
-# Project Structure
-
-```text
+```
 .
 ├── README.md
-├── team-task-manager-backend
-│   ├── src
+├── team-task-manager-backend/
+│   ├── src/
 │   │   ├── index.ts
-│   │   ├── lib
-│   │   ├── middleware
-│   │   ├── models
-│   │   └── routes
+│   │   ├── lib/
+│   │   ├── middleware/
+│   │   ├── models/
+│   │   └── routes/
 │   ├── package.json
-│   └── tsconfig.json
+│   ├── tsconfig.json
+│   └── README.md
 │
-└── team-task-manager-frontend
-    ├── src
-    │   ├── auth
-    │   ├── pages
-    │   ├── ui
+└── team-task-manager-frontend/
+    ├── src/
+    │   ├── auth/
+    │   ├── pages/
+    │   ├── ui/
     │   ├── App.tsx
     │   └── frontend-api.ts
     ├── package.json
-    └── vite.config.ts
+    ├── vite.config.ts
+    └── README.md
 ```
+
 --------------------------------------------------
 
-ENVIRONMENT CONFIGURATION
+## ENVIRONMENT CONFIGURATION
 
-Backend Environment Variables
+### Backend Environment Variables
 
+```env
 PORT=5000
-CORS_ORIGIN=https://frontend-production-0b59f.up.railway.app
+CORS_ORIGIN=https://team-task-manager-526z.onrender.com
 MONGODB_URI=your_mongodb_connection_string
 JWT_SECRET=your_jwt_secret
 JWT_EXPIRES_IN=7d
+```
 
-Frontend Environment Variables
+### Frontend Environment Variables
 
-VITE_API_BASE=https://compassionate-dream-production-18ff.up.railway.app
-
---------------------------------------------------
-
-FRONTEND API CONFIGURATION
-
-export const API_BASE =
-  import.meta.env.VITE_API_BASE ??
-  'https://compassionate-dream-production-18ff.up.railway.app';
+```env
+VITE_API_BASE=https://team-task-manager-526z.onrender.com
+```
 
 --------------------------------------------------
 
-INSTALLATION
+## INSTALLATION
 
-Install Backend Dependencies
+### Install Backend Dependencies
 
+```bash
 cd team-task-manager-backend
 npm install
+```
 
-Install Frontend Dependencies
+### Install Frontend Dependencies
 
+```bash
 cd team-task-manager-frontend
 npm install
+```
 
 --------------------------------------------------
 
-RUNNING THE APPLICATION
+## RUNNING THE APPLICATION
 
-Start Backend
+### Start Backend
 
+```bash
 cd team-task-manager-backend
 npm run dev
+```
 
-Backend runs on:
-http://localhost:5000
+Backend runs on: `http://localhost:5000`
 
-Start Frontend
+### Start Frontend
 
+```bash
 cd team-task-manager-frontend
 npm run dev
+```
 
-Frontend runs on:
-http://127.0.0.1:5173
-
---------------------------------------------------
-
-AVAILABLE SCRIPTS
-
-BACKEND
-
-npm run dev
-Runs the backend in development mode using TypeScript.
-
-npm run build
-Compiles the backend TypeScript source into the dist directory.
-
-npm start
-Runs the compiled backend application from dist/index.js.
-
-FRONTEND
-
-npm run dev
-Runs the Vite development server.
-
-npm run build
-Builds the frontend for production.
-
-npm run lint
-Runs ESLint for the frontend codebase.
-
-npm run preview
-Serves the production frontend build locally for preview.
+Frontend runs on: `http://127.0.0.1:5173`
 
 --------------------------------------------------
 
-API ENDPOINTS
+## AVAILABLE SCRIPTS
 
-SYSTEM ROUTES
+### BACKEND
 
-GET /
-Returns API information and available endpoint groups.
+| Script | Command | Description |
+|--------|---------|-------------|
+| `dev` | `npm run dev` | Runs the backend in development mode using TypeScript |
+| `build` | `npm run build` | Compiles the backend TypeScript source into the dist directory |
+| `start` | `npm start` | Runs the compiled backend application from dist/index.js |
 
-GET /health
-Returns backend health status.
+### FRONTEND
 
-AUTHENTICATION ROUTES
-
-POST /api/auth/signup
-Registers a new user.
-
-POST /api/auth/login
-Authenticates an existing user.
-
-GET /api/auth/me
-Returns the authenticated user profile.
-
-GET /api/auth/users
-Returns searchable user records for assignment and membership workflows.
-
-PROJECT ROUTES
-
-GET /api/projects
-Lists accessible projects.
-
-POST /api/projects
-Creates a new project.
-
-PATCH /api/projects/:projectId
-Updates a project.
-
-DELETE /api/projects/:projectId
-Deletes a project and its tasks.
-
-POST /api/projects/:projectId/members
-Adds or updates a project member.
-
-PATCH /api/projects/:projectId/members/:userId
-Updates a member role.
-
-DELETE /api/projects/:projectId/members/:userId
-Removes a member from a project.
-
-TASK ROUTES
-
-GET /api/tasks/dashboard
-Returns dashboard summaries, task activity, and progress data.
-
-GET /api/tasks
-Lists tasks for a selected project.
-
-POST /api/tasks
-Creates a new task.
-
-PATCH /api/tasks/:taskId
-Updates task details or status.
-
-DELETE /api/tasks/:taskId
-Deletes a task.
+| Script | Command | Description |
+|--------|---------|-------------|
+| `dev` | `npm run dev` | Runs the Vite development server |
+| `build` | `npm run build` | Builds the frontend for production |
+| `lint` | `npm run lint` | Runs ESLint for the frontend codebase |
+| `preview` | `npm run preview` | Serves the production frontend build locally for preview |
 
 --------------------------------------------------
 
-BUILD VERIFICATION
+## API ENDPOINTS
 
+### SYSTEM ROUTES
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/` | Returns API information and available endpoint groups |
+| GET | `/health` | Returns backend health status |
+
+### AUTHENTICATION ROUTES
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/auth/signup` | Registers a new user |
+| POST | `/api/auth/login` | Authenticates an existing user |
+| GET | `/api/auth/me` | Returns the authenticated user profile |
+| GET | `/api/auth/users` | Returns searchable user records for assignment and membership workflows |
+
+### PROJECT ROUTES
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/projects` | Lists accessible projects |
+| POST | `/api/projects` | Creates a new project |
+| PATCH | `/api/projects/:projectId` | Updates a project |
+| DELETE | `/api/projects/:projectId` | Deletes a project and its tasks |
+| POST | `/api/projects/:projectId/members` | Adds or updates a project member |
+| PATCH | `/api/projects/:projectId/members/:userId` | Updates a member role |
+| DELETE | `/api/projects/:projectId/members/:userId` | Removes a member from a project |
+
+### TASK ROUTES
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/tasks/dashboard` | Returns dashboard summaries, task activity, and progress data |
+| GET | `/api/tasks` | Lists tasks for a selected project |
+| POST | `/api/tasks` | Creates a new task |
+| PATCH | `/api/tasks/:taskId` | Updates task details or status |
+| DELETE | `/api/tasks/:taskId` | Deletes a task |
+
+--------------------------------------------------
+
+## BUILD VERIFICATION
+
+Verify that both applications compile successfully:
+
+```bash
 cd team-task-manager-backend
 npm run build
 
 cd team-task-manager-frontend
 npm run build
-
-These commands verify that both applications compile successfully.
+```
 
 --------------------------------------------------
 
-SECURITY NOTES
+## DEPLOYMENT GUIDE
+
+### Deploying to Render.com
+
+#### Backend Deployment
+
+1. Connect your GitHub repository to Render
+2. Create a new **Web Service**
+3. Configure the following:
+
+   **Build Command:**
+   ```bash
+   npm install && npm run build
+   ```
+
+   **Start Command:**
+   ```bash
+   node team-task-manager-backend/dist/index.js
+   ```
+
+4. Add **Environment Variables:**
+   ```
+   MONGODB_URI=your_mongodb_connection_string
+   JWT_SECRET=your_jwt_secret_key
+   JWT_EXPIRES_IN=7d
+   CORS_ORIGIN=https://team-task-manager-526z.onrender.com
+   PORT=5000
+   ```
+
+5. Deploy and monitor logs for any issues
+
+#### Frontend Deployment
+
+1. Create a new **Static Site** on Render
+2. Connect your GitHub repository
+3. Configure the following:
+
+   **Build Command:**
+   ```bash
+   npm install && npm run build
+   ```
+
+   **Publish Directory:** `dist`
+
+4. Add **Environment Variables:**
+   ```
+   VITE_API_BASE=https://team-task-manager-526z.onrender.com
+   ```
+
+5. Deploy
+
+### Common Deployment Issues
+
+| Issue | Solution |
+|-------|----------|
+| `Cannot find module 'dist/index.js'` | Ensure build command includes `npm run build` |
+| MongoDB connection failed | Verify connection string and network access permissions |
+| CORS errors | Ensure `CORS_ORIGIN` matches frontend domain exactly |
+| Build fails | Run `npm run build` locally to verify TypeScript compilation |
+
+--------------------------------------------------
+
+## SECURITY NOTES
 
 - Store sensitive configuration in environment variables
-- Keep real .env files out of public repositories
-- Use a strong JWT_SECRET for non-local environments
-- Restrict CORS_ORIGIN to trusted frontend domains in production
+- Keep real `.env` files out of public repositories
+- Use a strong `JWT_SECRET` for non-local environments
+- Restrict `CORS_ORIGIN` to trusted frontend domains in production
 - Use a secured MongoDB connection string with appropriate user permissions
+- Regularly update dependencies: `npm audit` and `npm update`
 
 --------------------------------------------------
 
-REPOSITORY STATUS
+## DEVELOPMENT WORKFLOW
 
-This README is intended for local project documentation, deployment setup, and repository presentation.
+### Local Setup
+
+**Step 1: Clone the repository**
+```bash
+git clone https://github.com/ThinkYuvraj/Team-Task-Manager.git
+cd Team-Task-Manager
+```
+
+**Step 2: Install dependencies**
+```bash
+# Backend
+cd team-task-manager-backend
+npm install
+
+# Frontend (in separate terminal)
+cd team-task-manager-frontend
+npm install
+```
+
+**Step 3: Configure environment**
+
+Create `.env` in `team-task-manager-backend/`:
+```env
+PORT=5000
+MONGODB_URI=your_mongodb_uri
+JWT_SECRET=your_jwt_secret
+CORS_ORIGIN=http://localhost:5173
+```
+
+**Step 4: Run the application**
+
+Terminal 1 - Backend:
+```bash
+cd team-task-manager-backend
+npm run dev
+```
+
+Terminal 2 - Frontend:
+```bash
+cd team-task-manager-frontend
+npm run dev
+```
+
+**Step 5: Access the app**
+
+Open your browser and navigate to: `http://localhost:5173`
+
+--------------------------------------------------
+
+## CONTRIBUTING
+
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feature/your-feature`
+3. Make your changes
+4. Commit with descriptive messages: `git commit -m "Add feature: description"`
+5. Push to your fork and create a Pull Request
+
+--------------------------------------------------
+
+## TESTING
+
+### Running Tests Locally
+
+```bash
+# Backend tests (if configured)
+cd team-task-manager-backend
+npm test
+
+# Frontend tests (if configured)
+cd team-task-manager-frontend
+npm test
+```
+
+--------------------------------------------------
+
+## REPOSITORY STATUS
+
+This repository is actively maintained and deployed to production. For issues, feature requests, or suggestions, please open an issue on GitHub.
+
+**Last Updated:** 2026-07-16
+
+--------------------------------------------------
+
+## SUPPORT & DOCUMENTATION
+
+- **Backend README:** [team-task-manager-backend/README.md](./team-task-manager-backend/README.md)
+- **Frontend README:** [team-task-manager-frontend/README.md](./team-task-manager-frontend/README.md)
+- **Live Application:** https://team-task-manager-526z.onrender.com
