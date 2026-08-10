@@ -1,0 +1,73 @@
+name: Team Task Manager CI/CD
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  backend-ci:
+    name: Backend CI (Build & Check)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: team-task-manager-backend/package-lock.json
+
+      - name: Install Backend Dependencies
+        run: npm ci
+        working-directory: team-task-manager-backend
+
+      - name: Build Backend (TypeScript Compilation)
+        run: npm run build
+        working-directory: team-task-manager-backend
+
+  frontend-ci:
+    name: Frontend CI (Lint & Build)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: team-task-manager-frontend/package-lock.json
+
+      - name: Install Frontend Dependencies
+        run: npm ci
+        working-directory: team-task-manager-frontend
+
+      - name: Lint Frontend
+        run: npm run lint
+        working-directory: team-task-manager-frontend
+
+      - name: Build Frontend
+        run: npm run build
+        working-directory: team-task-manager-frontend
+
+  deploy-notify:
+    name: Deployment Notification
+    needs: [backend-ci, frontend-ci]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Render Deploy Hook (If Configured)
+        env:
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -n "$RENDER_DEPLOY_HOOK" ]; then
+            echo "Triggering Render deployment..."
+            curl -s -X POST "$RENDER_DEPLOY_HOOK"
+          else
+            echo "RENDER_DEPLOY_HOOK_URL secret not set. Skipping deploy hook call (Render will still auto-deploy on git push if connected)."
+          fi
