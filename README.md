@@ -84,6 +84,9 @@ The frontend communicates with the backend through HTTP API requests. During loc
 - React Router v7.15.1
 - TanStack React Query v5.100.11
 - Axios v1.16.1
+- Vitest v4.1.10
+- React Testing Library v16.3.2
+- jsdom v29.1.1
 
 ### BACKEND
 - Node.js v24.14.1+
@@ -206,6 +209,7 @@ Frontend runs on: `http://127.0.0.1:5173`
 | `dev` | `npm run dev` | Runs the Vite development server |
 | `build` | `npm run build` | Builds the frontend for production |
 | `lint` | `npm run lint` | Runs ESLint for the frontend codebase |
+| `test` | `npm test` | Runs Vitest component unit tests |
 | `preview` | `npm run preview` | Serves the production frontend build locally for preview |
 
 --------------------------------------------------
@@ -304,7 +308,7 @@ The repository uses **GitHub Actions** for Continuous Integration and Continuous
 | Job Name | Trigger | Description & Key Commands |
 |----------|---------|----------------------------|
 | **`backend-ci`** | Push / PR on `main`, `master` | Sets up Node.js 22, caches dependencies, runs `npm ci` in `team-task-manager-backend`, and compiles TypeScript via `npm run build`. |
-| **`frontend-ci`** | Push / PR on `main`, `master` | Sets up Node.js 22, caches dependencies, runs `npm ci` in `team-task-manager-frontend`, checks linting via `npm run lint`, and builds Vite bundle via `npm run build`. |
+| **`frontend-ci`** | Push / PR on `main`, `master` | Sets up Node.js 22, caches dependencies, runs `npm ci` in `team-task-manager-frontend`, checks linting (`npm run lint`), executes component tests (`npm test`), and builds Vite bundle (`npm run build`). |
 | **`deploy-notify`** | Push on `main`, `master` (after CI succeeds) | Evaluates after both CI jobs complete successfully. Calls the Render deploy hook if the `RENDER_DEPLOY_HOOK_URL` secret is configured in repository settings. |
 
 ### Configuration & Secrets
@@ -453,13 +457,13 @@ Open your browser and navigate to: `http://localhost:5173`
 ### Running Tests Locally
 
 ```bash
-# Backend tests (if configured)
-cd team-task-manager-backend
-npm test
-
-# Frontend tests (if configured)
+# Frontend component unit tests (Vitest + React Testing Library)
 cd team-task-manager-frontend
 npm test
+
+# Backend build verification
+cd team-task-manager-backend
+npm run build
 ```
 
 --------------------------------------------------
@@ -468,7 +472,7 @@ npm test
 
 This repository is actively maintained and deployed to production. For issues, feature requests, or suggestions, please open an issue on GitHub.
 
-**Last Updated:** 2026-07-16
+**Last Updated:** 2026-08-10
 
 --------------------------------------------------
 
