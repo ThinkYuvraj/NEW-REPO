@@ -1,5 +1,7 @@
 # Team Task Manager
 
+[![Team Task Manager CI/CD](https://github.com/ThinkYuvraj/Team-Task-Manager/actions/workflows/ci.yml/badge.svg)](https://github.com/ThinkYuvraj/Team-Task-Manager/actions/workflows/ci.yml)
+
 Team Task Manager is a full-stack web application developed to help teams organize projects, assign tasks, monitor progress, and manage collaboration efficiently through a centralized workspace.
 
 --------------------------------------------------
@@ -261,6 +263,54 @@ npm run build
 cd team-task-manager-frontend
 npm run build
 ```
+
+--------------------------------------------------
+
+## CI/CD PIPELINE
+
+The repository uses **GitHub Actions** for Continuous Integration and Continuous Deployment (CI/CD). The workflow configuration is defined in [.github/workflows/ci.yml](.github/workflows/ci.yml).
+
+### Pipeline Structure & Workflow Diagram
+
+```
+                 ┌─────────────────────────────┐
+                 │   Git Push / Pull Request   │
+                 └──────────────┬──────────────┘
+                                │
+                        ┌───────┴───────┐
+                        ▼               ▼
+             ┌────────────────────┐   ┌────────────────────┐
+             │   backend-ci       │   │   frontend-ci      │
+             │                    │   │                    │
+             │ • Node.js Setup    │   │ • Node.js Setup    │
+             │ • Install npm deps │   │ • Install npm deps │
+             │ • TypeScript Build │   │ • ESLint Check     │
+             │   (npm run build)  │   │ • Vite Build       │
+             └──────────┬─────────┘   └─────────┬──────────┘
+                        │                       │
+                        └───────┬───────────────┘
+                                │ (Both Pass on 'main')
+                                ▼
+                     ┌────────────────────┐
+                     │   deploy-notify    │
+                     │                    │
+                     │ • Trigger Render   │
+                     │   Deploy Hook      │
+                     └────────────────────┘
+```
+
+### Pipeline Jobs Summary
+
+| Job Name | Trigger | Description & Key Commands |
+|----------|---------|----------------------------|
+| **`backend-ci`** | Push / PR on `main`, `master` | Sets up Node.js 22, caches dependencies, runs `npm ci` in `team-task-manager-backend`, and compiles TypeScript via `npm run build`. |
+| **`frontend-ci`** | Push / PR on `main`, `master` | Sets up Node.js 22, caches dependencies, runs `npm ci` in `team-task-manager-frontend`, checks linting via `npm run lint`, and builds Vite bundle via `npm run build`. |
+| **`deploy-notify`** | Push on `main`, `master` (after CI succeeds) | Evaluates after both CI jobs complete successfully. Calls the Render deploy hook if the `RENDER_DEPLOY_HOOK_URL` secret is configured in repository settings. |
+
+### Configuration & Secrets
+
+- **Workflow File**: `.github/workflows/ci.yml`
+- **Optional Repository Secret**: `RENDER_DEPLOY_HOOK_URL` (Set under **Repository Settings > Secrets and variables > Actions** to enable deploy hook triggers upon CI completion).
 
 --------------------------------------------------
 
