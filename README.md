@@ -289,7 +289,9 @@ The repository uses **GitHub Actions** for Continuous Integration and Continuous
              │ • Node.js Setup    │   │ • Node.js Setup    │
              │ • Install npm deps │   │ • Install npm deps │
              │ • TypeScript Build │   │ • ESLint Check     │
-             │   (npm run build)  │   │ • Vite Build       │
+             │   (npm run build)  │   │ • Component Tests  │
+             │                    │   │   (npm test)       │
+             │                    │   │ • Vite Build       │
              └──────────┬─────────┘   └─────────┬──────────┘
                         │                       │
                         └───────┬───────────────┘
