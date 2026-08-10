@@ -30,7 +30,7 @@ jobs:
         working-directory: team-task-manager-backend
 
   frontend-ci:
-    name: Frontend CI (Lint & Build)
+    name: Frontend CI (Lint, Test & Build)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -49,6 +49,10 @@ jobs:
 
       - name: Lint Frontend
         run: npm run lint
+        working-directory: team-task-manager-frontend
+
+      - name: Run Component Tests
+        run: npm test
         working-directory: team-task-manager-frontend
 
       - name: Build Frontend
