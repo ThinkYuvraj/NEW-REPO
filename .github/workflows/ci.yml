@@ -1,4 +1,4 @@
-name: Team Task Manager CI/CD
+name: Team Task Manager CI/CD Pipeline
 
 on:
   push:
