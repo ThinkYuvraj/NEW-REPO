@@ -10,7 +10,7 @@ const distDir = resolve(root, 'dist');
 const port = Number(process.env.PORT) || 8080;
 
 // Get backend URL from environment or use default
-const BACKEND_URL = process.env.VITE_API_BASE || 'http://localhost:5000';
+const BACKEND_URL = process.env.VITE_API_BASE || 'https://team-task-manager-526z.onrender.com';
 
 const contentTypes = {
   '.css': 'text/css; charset=utf-8',
