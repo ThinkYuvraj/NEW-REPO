@@ -12,7 +12,12 @@ dotenv.config();
 
 const app = express();
 
-const defaultCorsOrigins = ['http://localhost:5173', 'http://127.0.0.1:5173', 'https://frontend-production-2948.up.railway.app'];
+const defaultCorsOrigins = [
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+  'https://frontend-production-2948.up.railway.app',
+  'https://team-task-manager-es69.onrender.com',
+];
 
 // Merge env-provided origins with local dev origins.
 // This avoids browser "failed to fetch" during auth when running frontend locally
@@ -28,7 +33,7 @@ const corsOrigins = Array.from(
 
 app.use(cors({
   origin(origin, callback) {
-    if (!origin || corsOrigins.includes('*') || corsOrigins.includes(origin)) {
+    if (!origin || corsOrigins.includes('*') || corsOrigins.includes(origin) || origin.endsWith('.onrender.com')) {
       callback(null, true);
       return;
     }
