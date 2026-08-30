@@ -1,4 +1,4 @@
-# Team Task Manager
+# Team Task Manager - Agile Project Management Portal
 
 [![Team Task Manager CI/CD](https://github.com/ThinkYuvraj/Team-Task-Manager/actions/workflows/ci.yml/badge.svg)](https://github.com/ThinkYuvraj/Team-Task-Manager/actions/workflows/ci.yml)
 
